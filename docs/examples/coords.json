@@ -1,0 +1,24 @@
+{
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "knn",
+      "k": 4,
+      "xy": [
+        "east",
+        "north"
+      ],
+      "crs": "EPSG:3857"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122,
+  "table": "panel.csv",
+  "time": "year",
+  "effects": "unit"
+}

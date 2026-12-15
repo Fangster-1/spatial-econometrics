@@ -1,0 +1,26 @@
+{
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "rook"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122,
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "rasters": [
+    {
+      "layers": {
+        "y": "y.tif",
+        "x": "x.tif",
+        "z": "z.tif"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "rook"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122,
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "lisa": true
+}

@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="空间计量模型中文教程，涵盖面板、矢量与栅格分析、空间权重、模型选择、SDM 简化检验及空间效应分解。"><title>空间计量模型原理与实验教程</title>
+<style>
+:root{--ink:#142f36;--teal:#056c62;--soft:#e5f2ec;--muted:#50686a;--border:#d6e2dc;--paper:#fbfcf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;font:16px/1.9 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-emoji:text}body:before{content:"";height:4px;position:fixed;inset:0 auto auto 0;width:var(--read,0%);z-index:5;background:#ea9946}
+a{color:var(--teal);text-underline-offset:4px}aside{position:fixed;top:0;left:0;width:255px;height:100vh;overflow:auto;background:#f1f5f0;padding:32px 19px;border-right:1px solid var(--border)}.logo{font-weight:800;font-size:19px;letter-spacing:1px;padding:0 12px 24px}.mini,.num{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:1px}.logo .mini{display:block;color:var(--teal)}nav a{display:block;font-size:14px;color:#354f51;text-decoration:none;padding:7px 10px;border-radius:6px}nav span{display:inline-block;width:32px;font:13px consolas,monospace;color:var(--teal)}nav a.active,nav a:hover{background:#d5e8df;color:#004e44;font-weight:bold}
+main{margin-left:255px;padding:36px clamp(24px,5vw,90px) 80px;max-width:1320px}header{position:relative;isolation:isolate;background:#103e40;color:#fff;border-radius:18px;padding:35px 5%;overflow:hidden}h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:clamp(26px,3.2vw,44px);margin:0 0 16px}header p{max-width:45em;color:#e5f5ee;margin-bottom:0}
+section{margin-top:48px;border-top:1px solid var(--border);padding:24px 0 0}h2{font-size:clamp(24px,2.3vw,32px);margin:6px 0 20px}h3{font-size:20px;margin:30px 0 8px}p{margin:12px 0}ul,ol{padding-left:1.5em}li{margin:6px 0}.num{color:var(--teal);font-family:consolas,monospace;letter-spacing:2px}b{color:#075f55}code,pre,.eq{font-family:Consolas,"Microsoft YaHei",monospace}code{color:#86501e;background:#f6efe6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:#142f36;color:#f1faf5;padding:20px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7}.eq{border-left:3px solid #319581;padding:14px 18px;background:#edf5ef;font-size:17px;overflow-wrap:anywhere;margin:18px 0}.tbl{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;text-align:left;line-height:1.7;font-variant-numeric:tabular-nums}th,td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top}th{background:#e5eee8;white-space:nowrap;color:#244941}td:first-child{min-width:76px;font-weight:600}tbody tr:hover{background:#edf5ef}
+.note,.lab{padding:18px 23px;border-radius:10px;margin:22px 0}.note{background:#faf0df;border-left:4px solid #de9139}.note b{color:#914615}.lab{background:#fff;border:1px solid #bcd7cb;box-shadow:0 6px 20px #1f504406}.lab h3{margin-top:3px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.grid>div{border:1px solid var(--border);border-radius:10px;padding:16px;background:white}.grid b{display:block;font-size:18px}.grid a{font-weight:bold}.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}button,select,input{font:inherit;accent-color:#087463}button,select{border:1px solid #aac9bd;border-radius:7px;background:white;padding:6px 14px;color:#10594f;cursor:pointer}button:hover,button.sel{color:white;background:#075f55}input[type=number]{width:100%;border:1px solid #94b4aa;border-radius:6px;padding:6px}input[type=range]{width:100%}output{display:block;margin:15px 0 0;color:#095c54;background:var(--soft);border-radius:7px;padding:15px;font-weight:600}.lab label{cursor:pointer}.board{display:grid;grid-template-columns:repeat(3,60px);gap:3px}.board button{padding:0;height:57px;border-radius:5px;background:#eef3f1;border:none;color:#28514d}.board button.link{background:#a4dfcc}.board button.main{background:#0c665e;color:white}.big{font:700 28px/1.5 consolas,monospace;color:#056459}.bar{height:10px;border-radius:4px}.small{font-size:14px;color:var(--muted)}details{border-top:1px solid var(--border);padding:14px 0}summary{font-weight:bold;cursor:pointer}footer{margin-top:44px;font-size:13px;color:var(--muted)}
+@media(max-width:970px){aside{position:static;height:auto;width:auto;padding:12px 5%;border:0}.logo{padding:0}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap}main{margin:0;padding:20px 5%}header p{max-width:95%}}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.lab{padding:14px}header{padding:26px 20px}table{min-width:530px}body{font-size:15px}section{margin-top:36px}.eq{font-size:15px}}
+
+</style></head><body>
+<aside><div class="logo">空间计量模型教程</div><a style="display:inline-block;margin:0 0 14px 10px;font-size:14px" href="https://github.com/Fangster-1/spatial-econometrics">返回 GitHub 项目</a><nav id="nav"></nav></aside>
+<main><header><h1>空间计量模型原理与实验教程</h1>
+<p>相邻城市的创新水平往往相近。一个可能的解释是技术在城市之间传播，另一个解释是这些城市具有相似的产业基础。区分这两种解释，需要先界定城市间的联系，再考察哪些因素能够解释观测到的空间相关性。</p></header>
+<section id="start" data-short="实验设计与复现"><h2>研究问题与实验设计</h2>
+<p>以城市绿色创新为例，假设研究者关心本市的数字经济发展与周边城市的绿色创新有何关系。若两地创新水平同时提高，仅凭地图上的相邻分布，很难判断这种变化源于邻市投入、创新活动之间的反馈，还是共同的政策冲击。三种解释分别对应不同的模型设定。</p>
+<p>本教程采用 81 个地区、6 个时期的模拟数据演示估计过程。第 2 至 4 章讨论<a href="#input">观测单位、空间权重和空间自相关</a>。第 5 至 9 章介绍<a href="#family">模型设定</a>、<a href="#choose">模型选择</a>及<a href="#impact">空间效应分解</a>。第 10 章给出<a href="#example">可复算的面板实例</a>。已有研究数据的读者可查阅第 11 章的<a href="#config">配置示例</a>。</p>
+<h3>使用 Agent 的任务示例</h3>
+<pre>请使用 $spatial-econometrics 分析我提供的数据。先检查地区 ID、年份、坐标系和缺失值。以绿色创新为 Y，数字经济为核心 X，控制经济水平与产业结构。说明主权重和备选权重的依据，比较可估计模型，解释 SDM 的三类简化检验和核心变量的直接、间接、总效应。交付结果 HTML、可复现配置与审计记录。口径不清楚时先列出需要我确认的字段。</pre>
+<p>如会话未加载该技能，可指定项目中的 <code>SKILL.md</code>。也可以直接运行下列 Python 脚本。</p>
+<h3>在 Windows 环境下复现实验</h3>
+<p>阅读本页和操作图表无需安装软件。若要复算示例，可<a href="https://github.com/Fangster-1/spatial-econometrics/archive/refs/heads/main.zip">下载项目源码</a>，解压后在包含 <code>SKILL.md</code> 的目录中打开 PowerShell。以下命令使用 Python 3.12。</p>
+<pre>python -m venv .venv
+$py = '.\.venv\Scripts\python.exe'
+&amp; $py -m pip install -r .\scripts\requirements.txt
+&amp; $py -B .\scripts\verify.py
+&amp; $py -B .\scripts\demo.py ..\spatial-demo --run</pre>
+<p>最后一条命令生成五组模拟数据并估计模型。可以对照查看<a href="examples/result-panel/report.html">面板报告</a>、<a href="examples/result-vector/report.html">矢量报告</a>和<a href="examples/result-zonal/report.html">分区报告</a>。以下命令先查看字段，再按面板配置复算一次。每次运行请为结果指定新目录。</p>
+<pre>&amp; $py -B .\scripts\experiment.py inspect ..\spatial-demo\panel.csv
+&amp; $py -B .\scripts\experiment.py run ..\spatial-demo\panel.json ..\spatial-results</pre>
+<p>在 macOS 和 Linux 下，虚拟环境内的解释器通常为 <code>.venv/bin/python</code>。若要配合 Codex 使用，请参阅<a href="https://github.com/Fangster-1/spatial-econometrics#readme">项目安装说明</a>。</p></section>
+<section id="input" data-short="面板、矢量与栅格"><h2>观测单位与数据组织</h2>
+<p>面板是一种观测结构，矢量和栅格是空间数据的组织方式。例如，按同一套县界逐年汇总夜间灯光强度，得到的就是县级面板。若将一个县的 GDP 赋给县内所有像元，这些像元仍只对应一次县级 GDP 观测。将其视为相互独立的县级记录，会夸大有效样本量。</p>
+<table><thead><tr><th>数据</th><th>研究单元</th><th>重点检查</th></tr></thead><tbody>
+<tr><td>面板 + 底图</td><td>地区 × 时间，底图负责 W。</td><td>地区与年份联合唯一，底图每个地区一行，各期 ID 一致。</td></tr>
+<tr><td>面板 + 坐标</td><td>地区 × 时间，投影后建 K 近邻。</td><td>坐标有真实 CRS，跨期不变，无重合点。</td></tr>
+<tr><td>矢量截面</td><td>每个点或面一条记录。</td><td>无效几何、飞地、字段截断、多图层。</td></tr>
+<tr><td>栅格 + 分区</td><td>汇总到行政区或子流域，可逐期重复。</td><td>单位、有效像元数、边界覆盖与面积权重。</td></tr>
+<tr><td>纯栅格</td><td>对齐后的像元，小网格四邻接。</td><td>投影、分辨率、仿射变换、范围和共同掩膜。</td></tr></tbody></table>
+<h3>分区统计量的选择</h3><p>像元人口总数可在边界合适时求和。人口密度要先乘有效面积再加总才能还原人数。温度等连续强度可以求均值，但经纬网格面积随纬度而变，等像元均值未必等于面积加权均值。土地类型应先转成目标类别的 0/1 掩膜，再在等面积条件下求覆盖比例。</p>
+<div class="note"><b>森林覆盖率的分母</b><br>假设一个分区含五个等面积像元，其中两个为森林，一个为耕地，一个为建设用地，另一个缺测。按有效面积计算，森林覆盖率为 2/4，即 50%。若把缺测像元归入非森林，结果就变为 40%。如果缺测集中在林地较多的陡坡上，即使排除了缺测值，估计仍可能偏低。</div>
+<p>分区统计采用 Rasterio 的默认掩膜规则，通常选取中心落在区域内的像元。各图层分别排除无效值，并按波段的比例因子和偏移量还原数值。若两幅图的有效区域不同，即使分区相同，均值也可能对应不同范围。需要严格比较时，应先在副本上统一掩膜，并按研究目的处理面积权重和重采样。若源文件未声明 −9999 等无效编码，它会被视为真值。</p>
+<h3>样本预检</h3><ol><li>检查金额基期、比例单位、零值和极端值。地区编码按文本读取，区分 001 与 1。</li><li>区分连续、计数和二元结果。配套线性模型面向连续结果。跨年行政区划变动应统一口径。</li><li>检查平衡性、变量相关和组内变化。VIFⱼ = 1/(1−Rⱼ²)。高 VIF 表示独立识别某个系数困难，不能仅凭阈值删除关键控制项。另查 WX 与 X 的共线性。</li></ol></section>
+<section id="w" data-short="定义空间权重 W"><h2>空间权重矩阵的构造</h2>
+<p>空间权重矩阵 W 的第 i 行记录与地区 i 相连的其他地区。其中，wᵢⱼ 表示地区 j 在地区 i 的邻域中所占的权重。通常令 wᵢᵢ = 0，排除自身。每一行的权重之和为 1 时，(WX)ᵢ 为 i 接收到的加权平均。面板每年使用同一张 N × N 的图，对应 I<sub>T</sub> ⊗ W。这种设定只描述同期地区间的关系，跨期作用需另设时间滞后项。</p>
+<div class="lab"><h3>Rook 与 Queen 邻接规则的比较</h3><div class="row"><button id="rook" class="sel">Rook 共边</button><button id="queen">Queen 共边或共点</button></div>
+<div class="row" style="margin-top:18px"><div class="board" id="board"></div><div style="flex:1;min-width:180px"><span class="small">单击任一单元选择研究地区。数字为 X 值，深绿色表示本地，浅绿色表示邻区。</span><div class="big" id="wx"></div><div id="wtxt"></div></div></div>
+<table><thead><tr><th>W 类型</th><th>适用情景</th><th>需要核查</th></tr></thead><tbody>
+<tr><td>Rook / Queen</td><td>局部接触具有实际意义。</td><td>共点能否传播？跨江邻区是否相通？检查多边形拓扑。</td></tr>
+<tr><td>K 近邻</td><td>从点或质心确定固定数量近邻。</td><td>可不对称，偏远单元可能连接远处邻居，检查距离与并列。</td></tr>
+<tr><td>距离衰减</td><td>扩散随距离衰减或有明确作用半径。</td><td>核对投影、距离单位和零距离。通过边表导入。</td></tr>
+<tr><td>有向边表</td><td>水文、通勤、贸易或合作。</td><td>上游 A 影响下游 B，写 target=B、source=A。纯源头无入边时需另用支持零行的估计器。</td></tr></tbody></table>
+<p>孤岛可能来自自然隔离、掩膜断裂或拓扑错误。脚本在空行处停止。只有机制支持时才改用 KNN 或补边。用研究期同期经济量构造 W 可能引入内生性，应考虑前期网络。主权重与对照权重应提前定义，避免看显著性反选。</p></section>
+<section id="esda" data-short="Moran 与 LISA"><h2>全局与局部空间自相关</h2>
+<p>令 zᵢ = yᵢ − ȳ，S₀ 为全部权重之和。全局莫兰指数比较邻居偏差乘积和总体波动。</p>
+<div class="eq">I = (N / S₀) × (z′Wz) / (z′z)<br>E₀(I) = −1 / (N−1)</div>
+<p>若相邻地区的观测值都高于或都低于均值，两地偏差的乘积就为正。例如，相邻城市的产业结构相似，绿色创新水平也可能接近。即使 Y 的莫兰指数显著为正，也不足以证明创新活动存在跨地区反馈。面板数据应逐年计算，置换时保留年份分组。</p>
+<p>脚本使用 I 与随机期望的绝对偏差进行双侧检验。若 B 次置换里有 b 次至少同样极端，伪 p = (b+1)/(B+1)。示例 B=199，最小值为 0.005。正式分析根据目标显著性和多重比较增加次数，并报告种子。</p>
+<h3>局部集聚与空间离群</h3><p>局部指标 Iᵢ 与 zᵢ(Wz)ᵢ 成比例。HH、LL 分别代表高值和低值集聚，HL、LH 是高值被低值包围和低值被高值包围。象限标签只说明相对位置。先检查局部双侧置换 p，再处理多重比较，例如预先指定 FDR 控制。</p>
+<p>在 moran.csv 查看全局结果，在可选 lisa.csv 查看地区 ID、象限与未校正 p。按 ID 连接底图。residual_moran.csv 只给描述性 I，拟合残差带有估计约束，不能直接套用原数据置换推断。</p></section>
+<section id="family" data-short="八种模型的作用机制"><h2>空间依赖的来源与模型设定</h2>
+<div class="eq">y = ρWy + Xβ + WXθ + u<br>u = λWu + ε</div>
+<p>公式省去截距与固定效应。WY 是邻居同期结果，WX 是邻居可观测解释因素，Wu 表示冲击之间的空间依赖。先判断每一项为何可能存在。</p>
+<div class="lab"><h3>不同空间项对应的模型</h3><div class="row"><label><input type="checkbox" id="cy" checked> WY 结果反馈</label><label><input type="checkbox" id="cx" checked> WX 邻居投入</label><label><input type="checkbox" id="cu"> Wu 误差相关</label></div><output id="familyout" aria-live="polite"></output></div>
+<table><thead><tr><th>模型</th><th>新增项</th><th>典型问题与识别重点</th><th>实现</th></tr></thead><tbody>
+<tr><td>OLS / FE</td><td>无</td><td>控制本地 X 和基准差异后，是否还需要空间联系？</td><td>支持</td></tr>
+<tr><td>SLX</td><td>WXθ</td><td>邻市交通投入与本地就业是否相关？范围直接由 W 指定。</td><td>支持</td></tr>
+<tr><td>SAR / SLM</td><td>ρWy</td><td>房价等结果是否相互反馈？不能将 Wy 当作普通外生列。</td><td>支持</td></tr>
+<tr><td>SEM</td><td>λWu</td><td>未观测气候或共同冲击是否相关？λ 不能解释为 X 的溢出。</td><td>支持</td></tr>
+<tr><td>SDM</td><td>ρWy、WXθ</td><td>邻市投入和创新反馈并存，检验三种简化可能。</td><td>支持</td></tr>
+<tr><td>SDEM</td><td>WXθ、λWu</td><td>存在邻居投入影响，仍有相关冲击。与 SLX、SEM 比较。</td><td>支持</td></tr>
+<tr><td>SAC / SARAR</td><td>ρWy、λWu</td><td>结果反馈与误差相关，邻居 X 缺少直接作用。两种依赖容易混淆。</td><td>需扩展</td></tr>
+<tr><td>GNS</td><td>三项齐全</td><td>用于描述一般约束。参数较多，同一 W 下需审查识别与数值稳定性。</td><td>需扩展</td></tr></tbody></table>
+<p>以污染为例，邻居排放量进入本地浓度方程属于 WX；邻地浓度同时传输属于 WY；未观测的天气冲击在空间上相关则对应 Wu。若传输有时间延迟，还需考虑上一期邻地值，静态模型无法分离这一过程。</p></section>
+<section id="panel" data-short="面板与固定效应"><h2>地区固定效应与年份固定效应</h2>
+<div class="eq">yᵢₜ = ρ Σⱼ wᵢⱼ yⱼₜ + xᵢₜ′β + Σⱼ wᵢⱼ xⱼₜ′θ + μᵢ + τₜ + εᵢₜ</div>
+<p>地区固定效应 μᵢ 吸收长期不变的地形、区位等差异。年份效应 τₜ 吸收各地区共有的年度冲击。双向固定效应主要利用扣除这些成分后的组内变化。不变的海拔指标会被地区效应吸收。全国同步且强度相同的政策可能被年份效应吸收。</p>
+<table><thead><tr><th>比较</th><th>原假设</th><th>如何使用</th></tr></thead><tbody>
+<tr><td>基准 F</td><td>新增地区或年份效应联合为零</td><td>看 baseline_f.csv 的 unit 与 twoway、time 与 twoway。经典 F 依赖独立同方差，仅作初筛。</td></tr>
+<tr><td>BP-LM</td><td>随机个体效应方差为零</td><td>比较混合与随机效应。不同于空间 LM，需其他实现。</td></tr>
+<tr><td>Hausman</td><td>相应条件下随机效应估计一致</td><td>拒绝支持固定效应。未拒绝仍需论证个体异质性与 X 的关系。需其他实现。</td></tr>
+<tr><td>面板空间 LM</td><td>给定效应下不存在相应空间依赖</td><td>须选适配面板和效应的版本。配套脚本在面板上直接估计候选并用 LR 与 Wald 比较。</td></tr></tbody></table>
+<h3>正交变换与有效观测数</h3>
+<p>用 T−1 个正交时间对比消除每个地区的均值，得到 N(T−1) 个坐标。双向模型再用 N−1 个正交地区对比去掉每期公共成分，剩下 (N−1)(T−1) 个坐标。误差独立性仍依赖原模型。</p>
+<p>设 Q 为去掉常量方向的地区对比矩阵，Q1=0 且 QQ′=I。由于 W1=1，可得 QW=QWQ′Q。双向估计使用投影后的算子 QWQ′，雅可比中去掉一个单位特征值。不能假设简单去均值与所有 W 交换。效应解释仍在原地区网络上进行。</p>
+<div class="note"><b>实现边界</b><br>脚本仅支持固定 W 的平衡面板与静态连续因变量。面板含上一期 Y、跨期权重变化、随机效应或不平衡样本时，应更换适配的估计器。不要自动删掉缺年地区。</div></section>
+<section id="choose" data-short="模型选择与检验冲突"><h2>模型选择与约束检验</h2>
+<h3>根据作用机制确定候选模型</h3>
+<p>假设研究者关心邻市数字基础设施对本市创新的影响。若作用主要通过基础设施共享发生，可以先估计 SLX。若创新活动本身也会在城市之间传播，则应进一步考察 SDM。另一种可能是两地同时受到未观测的区域政策影响，此时可比较 SLX 与 SDEM。<br><br>若理论上没有邻市投入直接作用的依据，可从非空间模型、SAR 和 SEM 中选择。若结果反馈与相关冲击同时存在，还应考虑 SAC。建议在估计前记录各候选模型对应的假设，便于区分原有研究设计与事后探索。</p>
+<h3>基于截面回归残差的 LM 检验</h3>
+<p>截面 OLS 的 LM-lag 与 LM-error 分别检验局部空间滞后与误差备择。稳健版本针对另一类局部依赖调整，不能自动处理异方差或所有遗漏变量。查看 lm.csv 时也要看 WX 与 SDM 联合诊断。</p>
+<table><thead><tr><th>稳健 Lag</th><th>稳健 Error</th><th>下一步</th></tr></thead><tbody>
+<tr><td>显著</td><td>不显著</td><td>优先比较 SAR 与 SDM，检验 WX 增量信息。</td></tr>
+<tr><td>不显著</td><td>显著</td><td>检查共同冲击和遗漏变量，比较 SEM、SDEM。</td></tr>
+<tr><td>显著</td><td>显著</td><td>重看 W 与变量，比较反馈、局部溢出和空间误差设定。不能唯一确定 SDM。</td></tr>
+<tr><td>不显著</td><td>不显著</td><td>保留非空间候选，同时检查邻居 X 的机制与联合检验。</td></tr></tbody></table>
+<h3>空间杜宾模型的三种简化形式</h3>
+<p>限制 SDM 时，进入 WX 的斜率要联合考察。令 θ=0 得 SAR，令 ρ=0 得 SLX。SEM 的等价约束可由下面三行推导。</p>
+<div class="eq">u = y − Xβ = λW(y − Xβ) + ε<br>y = λWy + Xβ − λWXβ + ε<br>对应 ρ = λ，θ + ρβ = 0</div>
+<p>截距可重参数化，固定效应需彼此兼容。标准共同因子检验要求同一 W 和完整的 WX 结构。只对核心变量取空间滞后时，不能照搬全体斜率的约束。</p>
+<table><thead><tr><th>完整模型与受限模型</th><th>原假设</th><th>自由度</th><th>拒绝时意味着什么</th></tr></thead><tbody>
+<tr><td>SDM 与 SAR</td><td>θ = 0</td><td>k</td><td>控制反馈后仍需部分 WX 项。</td></tr>
+<tr><td>SDM 与 SEM</td><td>θ + ρβ = 0</td><td>k</td><td>共同因子约束会丢失信息。</td></tr>
+<tr><td>SDM 与 SLX</td><td>ρ = 0</td><td>1</td><td>仅保留邻居投入不足以描述结果。</td></tr>
+<tr><td>SDM 与 基准</td><td>ρ = 0 且 θ = 0</td><td>k+1</td><td>至少一类空间均值项得到支持。</td></tr>
+<tr><td>SDEM 与 SLX</td><td>λ = 0</td><td>1</td><td>加入 WX 后还有空间误差证据。</td></tr>
+<tr><td>SDEM 与 SEM</td><td>θ = 0</td><td>k</td><td>控制误差相关后仍有邻居 X 的信息。</td></tr></tbody></table>
+<div class="lab"><h3>根据检验结果判断能否简化 SDM</h3><p class="small">三个 p 值应来自同一种检验，且样本、空间权重和固定效应设定相同。下列示例仅演示拒绝域的判定。</p>
+<div class="grid"><div><label>SAR　θ = 0<input id="p0" type="number" min="0" max="1" step="any" value="0.001"></label></div><div><label>SEM　共同因子<input id="p1" type="number" min="0" max="1" step="any" value="0.003"></label></div><div><label>SLX　ρ = 0<input id="p2" type="number" min="0" max="1" step="any" value="0.016"></label></div></div>
+<div class="row"><label>α <select id="alpha"><option>0.05</option><option>0.01</option><option>0.10</option></select></label><button id="demo1">三项约束均被拒绝</button><button id="demo2">未拒绝 SLX 约束</button><button id="demo3">多个候选模型</button></div><output id="verdict" aria-live="polite"></output></div>
+<h3>LR 与 Wald 检验结果不一致时的处理</h3><p>LR = 2(ℓ完整 − ℓ受限)，需重新估计受限模型。Wald = g′[G Var(b̂) G′]⁻¹g，g 为待检约束，G 为其导数矩阵。两种检验在大样本下具有相同的渐近分布，但这并不保证有限样本结论相同，尤其是共同因子等非线性约束。</p>
+<ol><li>确认样本、W、效应设定、似然定义和约束个数一致。受限模型最大对数似然不应明显高于完整模型。</li><li>检查拟合边界、优化收敛、X 与 WX 共线性、协方差和样本量。若 p 值为 0.048 与 0.054，应报告临界性。</li><li>保留有理论支持的竞争模型，比较同一变量的影响与区间。SDM 对 SAC、SDM 对 SDEM 均没有直接的常规嵌套 LR 关系。</li></ol></section>
+<section id="ml" data-short="估计与诊断"><h2>极大似然估计与模型诊断</h2>
+<p>同时反馈使 Wy 通常与 ε 相关。把 Wy 作为普通自变量回归会忽视同时性。设 Z 为 X 或 [X,WX]，固定候选空间系数 a 后，模型可写成条件最小二乘问题。</p>
+<div class="eq">SAR / SDM　y* = (I−aW)y，Z* = Z<br>SEM / SDEM　y* = (I−aW)y，Z* = (I−aW)Z<br>b̂(a) = argmin ‖y*−Z*b‖²<br>ℓ(a) = B log|det(I−aW)| − m/2 × [log(2π × RSS(a)/m)+1]</div>
+<p>B 为截面块数，截面取 1，固定效应正交变换后为 T−1。m 是变换后的坐标数量，双向模型用投影算子。行列式项反映从创新到观测的变量变换。脚本在 −0.999 到 0.999 内搜索局部区间，取较优似然并检查边界和信息矩阵。</p>
+<p>报告系数、剖面观测信息标准误和正态近似 p。AIC = −2ℓ+2K，BIC = −2ℓ+K log m。K 包含方差。保持响应变量、样本、变换及似然常数一致才能比较。不可比较不同维数的固定效应变换下的 AIC。</p>
+<ul><li><b>空间结构。</b>逐年比较模型的残差 I。SEM 和 SDEM 查看过滤后的 ε̂ = (I−λ̂W)û。若仍有结构，检查邻接界定、遗漏项或共同因子。</li><li><b>误差假设。</b>检查残差与拟合值散点、极端地区、时间自相关与区域共同波动。默认标准误依赖独立同方差高斯创新，不能替代聚类或异方差稳健推断。</li><li><b>数值稳定。</b>核查条件数、参数边界和方向。样本外预测应采用地区或时间分块，避免提前用测试地区真实 Y 构造 Wy。</li><li><b>内生性。</b>空间 ML 处理设定中的同时反馈，无法消除核心 X 的反向因果。工具变量需要论证相关性、排除限制和空间传播路径，滞后一期不足以保证外生。</li></ul></section>
+<section id="impact" data-short="空间乘数与溢出"><h2>空间乘数与边际效应分解</h2>
+<p>移项得到 y = (I−ρW)⁻¹(Xβ+WXθ+ε)。当 |ρ| 小于 1 且 W 行标准化时，乘数可以展开为 I+ρW+ρ²W²+⋯。部分影响沿邻接路径回到本地，另一部分传给其他地区。</p>
+<div class="eq">Sₖ = ∂E(y)/∂xₖ′ = (I−ρW)⁻¹(βₖI+θₖW)<br>平均直接效应 D = tr(Sₖ)/N<br>平均总效应 T = 1′Sₖ1/N = (βₖ+θₖ)/(1−ρ)<br>平均间接效应 I = T−D</div>
+<p>S 的第 i 行第 j 列表示 j 地区的 x 变化对应 i 地区 y 的模型响应。直接效应取对角线均值，包含反馈回路。间接效应把非对角影响求和后除以 N。总效应的简式依赖所有行和为 1。</p>
+<div class="lab"><h3>三城市模型中的反馈效应</h3><p>假设三个城市两两相邻，每座城市给另外两座城市各分配 1/2 的权重。调节参数可观察直接效应和间接效应的变化。给定的参数用于说明计算原理，不涉及统计推断。</p>
+<div class="grid"><div><label>本地系数 β　<b id="v0"></b><input id="s0" type="range" min="-.8" max=".8" step=".0001" value="0.2"></label></div><div><label>邻居系数 θ　<b id="v1"></b><input id="s1" type="range" min="-.8" max=".8" step=".0001" value="0.1"></label></div><div><label>反馈系数 ρ　<b id="v2"></b><input id="s2" type="range" min="-.8" max=".8" step=".0001" value="0.4"></label></div></div>
+<div class="row"><button id="noRho">令 ρ = 0</button><button id="common">令 θ = −ρβ</button><button id="reset">恢复示例</button></div><div class="grid" id="bars"></div><div id="matrix" class="eq"></div>
+<p class="small">条形长度表示相对绝对值，橙色表示负值。初值下直接效应 0.250，间接效应 0.250，总效应 0.500。共同因子条件下 S = βI，解释变量跨地区的净作用抵消。</p></div>
+<p>脚本按完整乘数的迹计算效应，用 Delta 法估计方差 Var[h(b̂)] ≈ ∇h′ Var(b̂) ∇h。各效应标准误需单独计算，不能相加。双对数设定才适合按弹性解释，百分数、占比及 log(1+x) 需单独换算。</p></section>
+<section id="example" data-short="复算 81 地区面板"><h2>双向固定效应空间杜宾模型的估计实例</h2>
+<p><a href="examples/panel.json">查看实际配置</a>　<a href="examples/result-panel/report.html">打开实验报告</a>　<a href="examples/result-panel/W01/tests.csv">核对检验表</a>　<a href="examples/result-panel/W01/effects.csv">核对影响分解</a></p>
+<p>本例设有 81 个地区，按 9 × 9 网格排列，观测期为 2018 至 2023 年。为检验程序能否依据地区编码正确匹配数据，模拟底图按编码逆序保存，面板记录则随机排列。数据生成过程设定 ρ = 0.38，βₓ = 0.65，θₓ = 0.43，β𝓏 = 0.25，同时加入地区差异、年份趋势和独立随机误差。具体生成规则见 <code>scripts/demo.py</code>。</p>
+<div class="grid"><div>地区与年份记录<span class="big" style="display:block">486</span>81 × 6 条地区年份记录</div><div>双向对比坐标<span class="big" style="display:block">400</span>80 × 5，原样本未删行</div><div>Rook 下估计的 ρ<span class="big" style="display:block">0.4169</span>模拟设定值为 0.38</div></div>
+<h3>空间自相关与固定效应检验</h3><p>2018 年 y 的全局 I = 0.3080，199 次置换的双侧 p = 0.005。基准模型中，在地区效应基础上加入年份效应的经典 F = 143.70；在年份效应基础上加入地区效应的 F = 16.92。模拟设计中地区与年份均有差异，因此选择双向固定效应。继续比较相同变换下的六种模型。</p>
+<table><thead><tr><th>Rook 模型</th><th>对数似然</th><th>AIC</th><th>BIC</th></tr></thead><tbody>
+<tr><td>基准 FE</td><td>−375.308</td><td>756.616</td><td>768.590</td></tr>
+<tr><td>SLX</td><td>−272.445</td><td>554.890</td><td>574.847</td></tr>
+<tr><td>SAR</td><td>−269.339</td><td>546.678</td><td>562.644</td></tr>
+<tr><td>SEM</td><td>−336.055</td><td>680.110</td><td>696.076</td></tr>
+<tr><td>SDM</td><td>−244.506</td><td>501.012</td><td>524.961</td></tr>
+<tr><td>SDEM</td><td>−253.119</td><td>518.239</td><td>542.188</td></tr></tbody></table>
+<h3>模型简化检验</h3><p>以 SAR 为例，LR ≈ 2 × [−244.506 − (−269.339)] = 49.666。x、z 都有对应 WX，自由度为 2。尽管 W:z 的单项 p 约为 0.628，仍然不能一次删除全部空间滞后解释变量。</p>
+<table><thead><tr><th>受限模型</th><th>LR</th><th>Wald</th><th>自由度</th><th>结论</th></tr></thead><tbody>
+<tr><td>SAR</td><td>49.666</td><td>48.006</td><td>2</td><td>两项 p 均小于 0.001</td></tr>
+<tr><td>SEM</td><td>183.098</td><td>238.094</td><td>2</td><td>两项 p 均小于 0.001</td></tr>
+<tr><td>SLX</td><td>55.878</td><td>64.538</td><td>1</td><td>两项 p 均小于 0.001</td></tr></tbody></table>
+<p>三种简化都被拒绝，且 SDM 在六个模型中具有较低的信息准则，结合生成机制选择 SDM。在 Rook 下，β̂ₓ ≈ 0.6690，θ̂ₓ ≈ 0.4134，总效应 (0.6690+0.4134)/(1−0.4169) 约为 1.856。使用完整空间乘数分解如下。</p>
+<table><thead><tr><th>权重</th><th>直接效应 [95% 区间]</th><th>间接效应 [95% 区间]</th><th>总效应 [95% 区间]</th></tr></thead><tbody>
+<tr><td>Rook</td><td>0.762 [0.713, 0.811]</td><td>1.095 [0.897, 1.293]</td><td>1.856 [1.634, 2.079]</td></tr>
+<tr><td>Queen</td><td>0.747 [0.695, 0.798]</td><td>1.240 [0.995, 1.484]</td><td>1.986 [1.721, 2.251]</td></tr></tbody></table>
+<p>控制 z 和双向固定效应后，x 与本地及其他地区的 y 都呈正向关联。改用 Queen 后，间接效应的点估计增加约 13%，方向稳定，大小对邻居定义有一定敏感性。两个区间重叠与否不能替代正式的跨模型差异检验。表中各项分别取三位小数，因此分项之和与总效应可能相差 0.001。</p>
+<div class="note"><b>结论的适用范围</b><br>本例使用模拟变量 x 和 y，目的在于检验估计方法能否识别设定的空间关系。实际研究中，即使控制了地区和年份效应，地方政策、产业调整等随时间变化的因素仍可能同时影响数字经济与绿色创新。因此，若缺少独立的因果识别依据，应将估计结果表述为条件关联。</div></section>
+<section id="config" data-short="五种输入配置"><h2>研究数据的配置方法</h2>
+<p>配置文件采用 UTF-8 编码，格式为 JSON。相对路径以配置文件所在目录为起点，Windows 路径可使用正斜杠。字段 x 包含核心解释变量和控制变量。凡模型含有 WX，程序会对 x 中的全部变量计算空间滞后。展开下列各项可查阅配置全文。运行命令见<a href="#start">第一章</a>。</p>
+<details><summary>面板表 + 边界</summary><pre>{
+  "table": "panel.csv",
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "id": "code",
+  "time": "year",
+  "effects": "twoway",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "rook"
+    },
+    {
+      "kind": "queen"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122
+}</pre><p>表格与底图字段名不同可加 vector_id。XLSX 支持 sheet，CSV 支持 encoding。</p><a href="examples/panel.json">查看实际配置</a>　<a href="examples/result-panel/report.html">打开本例报告</a></details><details><summary>只有面板表与投影坐标</summary><pre>{
+  "table": "panel.csv",
+  "id": "code",
+  "time": "year",
+  "effects": "unit",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "knn",
+      "k": 4,
+      "xy": [
+        "east",
+        "north"
+      ],
+      "crs": "EPSG:3857"
+    }
+  ]
+}</pre><p>示例投影用于合成网格。真实经纬度应声明真实源 CRS，另填 project 指定合适的投影。也可使用 kind 为 edges、file 为三列边表路径的权重。</p><a href="examples/coords.json">查看实际配置</a>　<a href="examples/result-coords/report.html">打开本例报告</a></details><details><summary>直接读矢量属性</summary><pre>{
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "lisa": true,
+  "weights": [
+    {
+      "kind": "rook"
+    }
+  ]
+}</pre><p>读取 SHP 时将 vector 改为 shp 文件路径并去掉 layer。保留 dbf、shx、prj 以及编码文件。</p><a href="examples/vector.json">查看实际配置</a>　<a href="examples/result-vector/report.html">打开本例报告</a></details><details><summary>栅格按面分区统计</summary><pre>{
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "rasters": [
+    {
+      "layers": {
+        "y": "y.tif",
+        "x": {
+          "file": "x.tif",
+          "band": 1,
+          "stat": "mean"
+        },
+        "z": "z.tif"
+      }
+    }
+  ],
+  "weights": [
+    {
+      "kind": "rook"
+    }
+  ]
+}</pre><p>波段从 1 开始。可选 mean、sum、median、min、max。多期时加 time 字段，在 rasters 中为每期填入 period 和 layers。</p><a href="examples/zonal.json">查看实际配置</a>　<a href="examples/result-zonal/report.html">打开本例报告</a></details><details><summary>小型栅格直接建四邻接</summary><pre>{
+  "id": "pixel",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "rasters": [
+    {
+      "layers": {
+        "y": "y.tif",
+        "x": "x.tif",
+        "z": "z.tif"
+      }
+    }
+  ],
+  "weights": [
+    {
+      "kind": "grid"
+    }
+  ]
+}</pre><p>零起行号和列号组合为 ID。各期共同有效单元必须一致。栅格分辨率改变会改变统计尺度，不能把不同像元尺度的结果当成同一个估计量。</p><a href="examples/pixels.json">查看实际配置</a>　<a href="examples/result-pixels/report.html">打开本例报告</a></details>
+<h3>多期栅格与表格联合分析</h3><p>假设县级表含 code、year、income，另有每年的植被指数和降雨图。下面的名称是需要替换的示意。每个时期的 period 与表中 year 类型一致，最终按 code、year 一一匹配。若表里还有同名的 ndvi 或 rain，应先确认使用哪个来源。</p>
+<pre>{
+  "table":"县级指标.xlsx", "vector":"县界.shp", "id":"code", "time":"year",
+  "y":"ndvi", "x":["rain","income"], "effects":"twoway",
+  "rasters":[
+    {"period":2021,"layers":{"ndvi":"NDVI_21.tif","rain":"rain_21.tif"}},
+    {"period":2022,"layers":{"ndvi":"NDVI_22.tif","rain":"rain_22.tif"}}
+  ],
+  "weights":[{"kind":"queen"}]
+}</pre></section>
+<section id="report" data-short="复核、稳健性与扩展"><h2>结果复核与稳健性分析</h2>
+<table><thead><tr><th>结果文件</th><th>需要核对的问题</th></tr></thead><tbody>
+<tr><td>status.json / warnings.json</td><td>complete 只表示模型估计均成功。partial 表示部分模型失败，incomplete 代表中断。核对每个 W 的警告。</td></tr>
+<tr><td>audit.json / analysis_data.csv</td><td>输入路径、文件哈希、版本、ID 排序、时期、栅格有效计数和真实样本是否一致？</td></tr>
+<tr><td>describe.csv / vif.csv</td><td>单位、异常值、组内变化和共线性是否合理？面板额外检查 baseline_f.csv。</td></tr>
+<tr><td>W01、W02 等</td><td>编号对应配置列表顺序。weights.csv 的 target 是否确实接收 source 的作用？检查 moran.csv、lisa.csv 与适用的 lm.csv。</td></tr>
+<tr><td>models.csv / tests.csv</td><td>样本、W、变换和自由度能否比较？LR 与 Wald 是否一致？decision.json 给出简化判断。</td></tr>
+<tr><td>coefficients.csv / effects.csv</td><td>区分参数与影响，核对模型、变量、效应类别和区间。直接加间接应等于总效应。</td></tr>
+<tr><td>residuals.csv / residual_moran.csv</td><td>逐期检查创新误差的地理结构，正式推断需适配检验。</td></tr>
+<tr><td>report.html / comparison.csv</td><td>先查阅主模型，再逐项讨论更换权重后方向、大小和区间的变化。</td></tr></tbody></table>
+<h3>替代设定与方法扩展</h3><p>稳健性分析应针对具体疑问设计。例如，要判断结果是否依赖共点邻接，可在样本和变量不变的条件下把 Queen 换成 Rook。若担心少数中心城市主导结论，可逐一剔除这些城市，并在每次估计前按剩余地区重建 W。将县级数据汇总至市级还会改变研究单元，所得差异应结合空间尺度解释。报告结果时，应同时列出效应方向改变、区间扩大或不再显著的设定。</p>
+<p>关注不同地点的斜率差异时可以研究 GWR 或 MGWR。关注政策干预时应定义处理组、邻居暴露与对照组并检验平行趋势。过去的结果会影响当期时，需要动态空间面板和长期效应分析。上述模型以及面板随机效应、SAC、GNS、IV 和稳健标准误均需要额外实现。</p>
+<div class="note"><b>计算规模与复现</b><br>内置估计使用稠密特征分解，限制在 1500 个空间单元内。像元入口按原始矩形格数检查。大图优先采取有理论依据的分区或另用稀疏算法。结果目录含原始分析列、本地路径和 ID，外发前进行脱敏。下载的配置文件使用相对路径，请将它放在对应模拟数据所在目录，或修改数据路径。</div>
+<h3>方法与软件参考</h3><ul>
+<li><a href="https://pysal.org/spreg/notebooks/9_specification_tests.html">PySAL　截面 LM、Robust LM 和 WX 扩展</a></li>
+<li><a href="https://pysal.org/spreg/notebooks/13_ML_estimation_spatial_lag.html">PySAL　空间滞后估计、共同因子与影响分解口径</a></li>
+<li><a href="https://pysal.org/spreg/notebooks/panels_examples.html">PySAL　空间面板模型示例</a> 与 <a href="https://rdrr.io/cran/splm/man/slmtest.html">R splm　面板 LM 的适用范围</a></li>
+<li><a href="https://pysal.org/esda/generated/esda.Moran_Local.html">ESDA　局部 Moran 置换与象限</a> 和 <a href="https://rasterio.readthedocs.io/en/stable/api/rasterio.mask.html">Rasterio　栅格掩膜和像元边界规则</a></li></ul>
+<p class="small">正文和数值演示可离线使用，外部参考资料需联网查阅。与其他软件的估计结果进行比较时，应先核对固定效应变换方法和对数似然的定义。</p></section>
+<footer><a href="#start">返回第一章</a></footer></main>
+<script>
+const $=s=>document.getElementById(s), sections=[...document.querySelectorAll('section')];
+sections.forEach((el,i)=>{
+ let no=String(i+1).padStart(2,'0');
+ $('nav').insertAdjacentHTML('beforeend','<a href="#'+el.id+'"><span>'+no+'</span>'+el.dataset.short+'</a>');
+ el.insertAdjacentHTML('afterbegin','<div class="num">第 '+(i+1)+' 章</div>');
+});
+document.querySelectorAll('table').forEach(t=>{let wrap=document.createElement('div');wrap.className='tbl';t.before(wrap);wrap.appendChild(t)});
+function scrollUpdate(){
+ let cur=sections.filter(el=>el.getBoundingClientRect().top<160).pop()||sections[0];
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+cur.id));
+ document.documentElement.style.setProperty('--read',100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%');
+}
+addEventListener('scroll',scrollUpdate);scrollUpdate();
+let center=4,queen=false;
+const X=[10,23,61,19,42,32,66,14,35];
+function redraw(){
+ let arr=[];
+ [...$('board').children].forEach((b,j)=>{
+  let i=Math.abs(Math.floor(j/3)-Math.floor(center/3)), k=Math.abs(j%3-center%3);
+  let ok=(queen?Math.max(i,k):i+k)===1;
+  if(ok)arr.push(X[j]);
+  b.className=j===center?'main':ok?'link':'';
+ });
+ $('rook').classList.toggle('sel',!queen);$('queen').classList.toggle('sel',queen);
+ $('wx').textContent='WX = '+(arr.reduce((a,b)=>a+b)/arr.length).toFixed(2);
+ $('wtxt').textContent='本地 X 为 '+X[center]+'，每个邻居权重为 1/'+arr.length+'。计算式为 ('+arr.join(' + ')+') / '+arr.length+'。';
+}
+X.forEach((x,j)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{center=j;redraw()};$('board').appendChild(b)});
+$('queen').onclick=()=>{queen=true;redraw()};$('rook').onclick=()=>{queen=false;redraw()};redraw();
+function choose(){
+ const y=$('cy').checked,x=$('cx').checked,u=$('cu').checked;
+ const name=['OLS / FE','SAR','SLX','SDM','SEM','SAC','SDEM','GNS'][+y+2*x+4*u];
+ $('familyout').textContent='候选 '+name+'　 y = '+(y?'ρWy + ':'')+'Xβ'+(x?' + WXθ':'')+(u?' + u，u = λWu + ε':' + ε')+(y&&u?'　需要扩展估计器。':'');
+}
+['cy','cx','cu'].forEach(s=>$(s).onchange=choose);choose();
+function decide(){
+ const p=[0,1,2].map(i=>$('p'+i).valueAsNumber),alpha=+$('alpha').value;
+ const list=['SAR','SEM','SLX'].filter((m,i)=>p[i]>=alpha);
+ $('verdict').textContent=p.some(x=>!Number.isFinite(x)||x<0||x>1)?'请在三个输入框中填写 0 到 1 之间的数值。':
+ !list.length?'三组约束均被拒绝。在 SDM、SAR、SEM 和 SLX 中，现有检验支持保留 SDM。仍需检查残差，并根据研究假设考察其他模型。':
+ '未被拒绝的简化模型有 '+list.join('、')+'。'+(list.length===1?'该模型可列为候选，结合机制与诊断复核。':'检验尚不足以区分这些模型。请结合研究假设、检验功效和残差诊断判断，并检查非空间基准的联合约束。');
+}
+['p0','p1','p2','alpha'].forEach(s=>$(s).oninput=decide);
+[[.001,.002,.003],[.001,.003,.41],[.4,.23,.005]].forEach((p,i)=>$('demo'+(i+1)).onclick=()=>{p.forEach((v,j)=>$('p'+j).value=v);decide()});decide();
+const sliders=[0,1,2].map(i=>$('s'+i));
+function impact(){
+ const [b,t,r]=sliders.map((s,i)=>{let v=+s.value;$('v'+i).textContent=String(v);return v});
+ const total=(b+t)/(1-r),d=(total+2*(b-t/2)/(1+r/2))/3,ind=total-d;
+ const vec=[d,ind,total],max=Math.max(1e-10,...vec.map(Math.abs));
+ const f=n=>(Math.abs(n)<.0005?0:n).toFixed(3);
+ $('bars').innerHTML=vec.map((v,i)=>'<div>'+['直接','间接','总效应'][i]+'<div class="big">'+f(v)+'</div><div class="bar" style="width:'+Math.abs(v)/max*100+'%;background:'+(v<0?'#c16928':'#168475')+'"></div></div>').join('');
+ $('matrix').textContent='S 每行有一个对角元素 '+f(d)+'，其余两项均为 '+f(ind/2)+'。行和为 '+f(total)+'。';
+}
+sliders.forEach(s=>s.oninput=impact);sliders[0].step=sliders[2].step='.01';
+$('noRho').onclick=()=>{sliders[2].value=0;impact()};
+$('common').onclick=()=>{sliders[1].value=(-sliders[0].value*sliders[2].value).toFixed(4);impact()};
+$('reset').onclick=()=>{[.2,.1,.4].forEach((v,i)=>sliders[i].value=v);impact()};impact();
+</script></body></html>

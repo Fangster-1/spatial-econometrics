@@ -1,0 +1,23 @@
+{
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "rook"
+    },
+    {
+      "kind": "queen"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122,
+  "vector": "zones.gpkg",
+  "layer": "zones",
+  "table": "panel.csv",
+  "time": "year",
+  "effects": "twoway"
+}

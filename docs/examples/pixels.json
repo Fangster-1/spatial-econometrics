@@ -1,0 +1,24 @@
+{
+  "id": "code",
+  "y": "y",
+  "x": [
+    "x",
+    "z"
+  ],
+  "weights": [
+    {
+      "kind": "grid"
+    }
+  ],
+  "permutations": 199,
+  "seed": 122,
+  "rasters": [
+    {
+      "layers": {
+        "y": "y.tif",
+        "x": "x.tif",
+        "z": "z.tif"
+      }
+    }
+  ]
+}
