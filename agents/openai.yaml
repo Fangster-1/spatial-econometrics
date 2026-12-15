@@ -1,0 +1,4 @@
+interface:
+  display_name: "空间计量实验室"
+  short_description: "用面板、矢量和栅格数据完成空间回归、模型选择与效应分解"
+  default_prompt: "请用 $spatial-econometrics 检查我的数据，说明空间权重与模型选择依据，运行实验并交付可复现结果。"
