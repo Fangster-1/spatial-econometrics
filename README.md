@@ -1,5 +1,9 @@
 # 空间计量实验室 · spatial-econometrics
 
+**[在线阅读《空间计量模型原理与实验教程》](https://fangster-1.github.io/spatial-econometrics/)**
+
+[模型选择与检验](https://fangster-1.github.io/spatial-econometrics/#choose) · [空间效应分解](https://fangster-1.github.io/spatial-econometrics/#impact) · [完整面板算例](https://fangster-1.github.io/spatial-econometrics/#example)
+
 用于 Codex 的空间计量分析 Skill，也可以直接运行 Python 脚本。支持截面、平衡面板、矢量属性和 GeoTIFF 分区统计。适用于研究连续型因变量的空间关联、邻域影响和模型选择。
 
 ## 分析范围
